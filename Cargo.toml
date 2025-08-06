@@ -1,0 +1,23 @@
+[package]
+name = "voice"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Replaced siprs with rsip
+rsip = { version = "0.4.0" } # Removed 'full' feature
+tch = "0.5.0" # Downgraded to 0.5.0 to resolve conflict with rust-bert
+rust-bert = "0.16.0" # Для NLP
+rumqttc = "0.10.0" # Для MQTT и IoT
+tokio = { version = "1.14.0", features = [
+    "full",
+] } # Асинхронность и многопоточность
+serde = { version = "1.0", features = ["derive"] } # Сериализация данных
+log = "0.4.14" # Логирование
+env_logger = "0.9.0" # Реализация логирования
+rtp-rs = "0.5" # Для парсинга RTP
+opus = "0.3" # Для декодирования Opus
+cpal = "0.15" # Для аудио ввода/вывода
+ringbuf = "0.2.0" # Для буферизации аудио данных
+async-channel = "1.8.0" # For multi-producer, multi-consumer channels for audio mixing
+uuid = { version = "1.0", features = ["v4"] } # For generating Call-IDs
